@@ -1,0 +1,39 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Oswald:wght@500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", sans-serif;
+  
+  --color-brand-bg: #F5EBDF;
+  --color-brand-dark: #2B2725;
+  --color-brand-red: #D62300;
+  --color-brand-yellow: #F5BD02;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-brand-dark font-sans selection:bg-brand-red selection:text-white;
+    background-image: radial-gradient(#2B2725 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-attachment: fixed;
+  }
+}
+
+.heavy-border {
+  @apply border-4 border-brand-dark;
+}
+
+.dot-overlay {
+  @apply fixed inset-0 opacity-5 pointer-events-none z-0;
+  background-image: radial-gradient(#2B2725 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.flame-shadow {
+  box-shadow: 8px 8px 0px 0px #2B2725;
+}
+
+.flame-shadow-hover {
+  @apply transition-all duration-100 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[12px_12px_0px_0px_#2B2725];
+}
